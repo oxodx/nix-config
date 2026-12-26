@@ -1,5 +1,5 @@
 {inputs, ...}: {
-  imports = [inputs.home-manager.nixosModule.default];
+  imports = [inputs.home-manager.nixosModules.default];
 
   home-manager = {
     useGlobalPkgs = true;
