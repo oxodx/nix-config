@@ -1,5 +1,4 @@
 {
-  self,
   lib,
   pkgs,
   config,
@@ -84,6 +83,4 @@ in {
     alsa.support32Bit = true;
     pulse.enable = true;
   };
-
-  nix.settings.experimental-features = ["nix-command" "flakes"];
 }
