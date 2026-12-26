@@ -2,4 +2,5 @@
   ./core
   ./nix
   ./hardware
+  ./network
 ]

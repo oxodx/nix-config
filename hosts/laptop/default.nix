@@ -18,7 +18,6 @@ in {
   ];
 
   networking.hostName = "nixos";
-  networking.networkmanager.enable = true;
 
   services.displayManager.sddm.enable = true;
   services.displayManager.sddm.wayland.enable = true;
