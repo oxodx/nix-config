@@ -4,6 +4,9 @@
   ...
 }: {
   imports = [
+    ./avahi.nix
+    ./tailscale.nix
+    ./syncthing.nix
   ];
 
   networking = {
