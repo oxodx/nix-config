@@ -28,7 +28,6 @@ in {
     modesetting.enable = true;
     package = config.boot.kernelPackages.nvidiaPackages.stable;
   };
-  nixpkgs.config.allowUnfree = true;
   programs.steam.enable = true;
   programs.fish.enable = true;
   programs.direnv.enable = true;
