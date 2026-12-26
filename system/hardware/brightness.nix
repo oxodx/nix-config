@@ -5,7 +5,7 @@
 }: let
   idle-brightness = pkgs.writeShellScriptBin "idle-brightness" ''
     B="${lib.getExe pkgs.brillo}"
-    DIRECTION="${1 - "low"}"
+    DIRECTION="''${1:-low}"
     DEVICES="$($B -L)"
     ARGS=""
 
@@ -16,7 +16,7 @@
     if [ "$DIRECTION" = "high" ]; then
       $B -I $ARGS
     else
-      $B -O; $B ARGS -S 10
+      $B -O; $B $ARGS -S 10
     fi
   '';
 
