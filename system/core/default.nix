@@ -1,6 +1,7 @@
 {lib, ...}: {
   imports = [
     ./boot.nix
+    ./security.nix
   ];
 
   documentation.dev.enable = true;
