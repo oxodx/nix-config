@@ -18,17 +18,6 @@ in {
     ./hardwareConfig.nix
   ];
 
-  boot.loader = {
-    efi.canTouchEfiVariables = false;
-    grub = {
-      enable = true;
-      efiSupport = true;
-      device = "nodev";
-      efiInstallAsRemovable = false;
-      configurationLimit = 3;
-    };
-  };
-
   networking.hostName = "nixos";
   networking.networkmanager.enable = true;
 

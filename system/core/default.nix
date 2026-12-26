@@ -1,4 +1,8 @@
 {lib, ...}: {
+  imports = [
+    ./boot.nix
+  ];
+
   documentation.dev.enable = true;
 
   i18n = {
