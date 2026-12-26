@@ -29,8 +29,6 @@ in {
     modesetting.enable = true;
     package = config.boot.kernelPackages.nvidiaPackages.stable;
   };
-  hardware.enableRedistributableFirmware = true;
-  hardware.bluetooth.enable = true;
   nixpkgs.config.allowUnfree = true;
   programs.steam.enable = true;
   programs.fish.enable = true;
