@@ -31,7 +31,6 @@ in {
 
   networking.hostName = "nixos";
   networking.networkmanager.enable = true;
-  time.timeZone = "Europe/Amsterdam";
 
   users.groups.oxod.gid = 1000;
   users.users.oxod = {
@@ -107,5 +106,4 @@ in {
   };
 
   nix.settings.experimental-features = ["nix-command" "flakes"];
-  system.stateVersion = "26.11";
 }
