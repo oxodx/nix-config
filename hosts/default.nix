@@ -28,7 +28,7 @@
         defaults
         ++ [
           ./laptop
-          inputs.home-manager.nixosModules.home-manager
+
           (hm homeImports.main)
         ];
     };

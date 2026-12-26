@@ -3,4 +3,5 @@
   ./nix
   ./hardware
   ./network
+  ./programs
 ]

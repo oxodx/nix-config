@@ -28,7 +28,6 @@ in {
     modesetting.enable = true;
     package = config.boot.kernelPackages.nvidiaPackages.stable;
   };
-  programs.steam.enable = true;
   programs.fish.enable = true;
   programs.direnv.enable = true;
   services.mullvad-vpn.enable = true;

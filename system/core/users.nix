@@ -12,6 +12,7 @@
       "transmission"
       "uinput"
       "video"
+      "docker"
       "wheel"
     ];
   };
