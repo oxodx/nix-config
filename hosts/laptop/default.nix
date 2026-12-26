@@ -21,14 +21,6 @@ in {
   networking.hostName = "nixos";
   networking.networkmanager.enable = true;
 
-  users.groups.oxod.gid = 1000;
-  users.users.oxod = {
-    isNormalUser = true;
-    uid = 1000;
-    group = "oxod";
-    extraGroups = ["wheel" "networkmanager"];
-  };
-
   services.displayManager.sddm.enable = true;
   services.displayManager.sddm.wayland.enable = true;
   services.desktopManager.plasma6.enable = true;
