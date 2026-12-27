@@ -4,4 +4,5 @@
   ./hardware
   ./network
   ./programs
+  ./services
 ]
