@@ -1,38 +1,37 @@
 {
   description = "oxod's nixos configuration.";
 
-  outputs =
-    inputs@{
-      flake-parts,
-      nixpkgs,
-      ...
-    }:
-    flake-parts.lib.mkFlake { inherit inputs; } {
-      systems = [ "x86_64-linux" ];
+  outputs = inputs @ {
+    flake-parts,
+    nixpkgs,
+    ...
+  }:
+    flake-parts.lib.mkFlake {inherit inputs;} {
+      systems = ["x86_64-linux"];
 
       imports = [
         ./hosts
+        ./pkgs
         ./fmtHooks.nix
       ];
 
-      perSystem =
-        {
-          pkgs,
-          config,
-          ...
-        }:
-        {
-          devShells.default = pkgs.mkShell {
-            name = "nixshell";
-            packages = with pkgs; [
-              git
-              nixd
-              alejandra
-            ];
-            env.DIRENV_LOG_FORMAT = "";
-            shellHook = "${config.pre-commit.installationScript}";
-          };
+      perSystem = {
+        pkgs,
+        config,
+        ...
+      }: {
+        devShells.default = pkgs.mkShell {
+          name = "nixshell";
+          packages = with pkgs; [
+            git
+            nixd
+            alejandra
+            prettier
+          ];
+          env.DIRENV_LOG_FORMAT = "";
+          shellHook = "${config.pre-commit.installationScript}";
         };
+      };
     };
 
   inputs = {
