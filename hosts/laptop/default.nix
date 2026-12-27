@@ -3,24 +3,25 @@
   pkgs,
   config,
   ...
-}: let
+}:
+let
   firefoxSharedProfile = pkgs.symlinkJoin {
     name = "firefox-shared-profile-${pkgs.firefox.version}";
-    paths = [pkgs.firefox];
-    nativeBuildInputs = [pkgs.makeWrapper];
+    paths = [ pkgs.firefox ];
+    nativeBuildInputs = [ pkgs.makeWrapper ];
     postBuild = ''
       wrapProgram "$out/bin/firefox" --add-flags '-P default-release'
     '';
   };
-in {
+in
+{
   imports = [
     ./hardwareConfig.nix
   ];
 
   networking.hostName = "nixos";
 
-  services.desktopManager.plasma6.enable = true;
-  services.xserver.videoDrivers = ["nvidia"];
+  services.xserver.videoDrivers = [ "nvidia" ];
   hardware.nvidia = {
     open = false;
     modesetting.enable = true;
