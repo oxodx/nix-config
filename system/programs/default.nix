@@ -1,4 +1,4 @@
-{pkgs, ...}: {
+{ pkgs, ... }: {
   imports = [
     ./fonts.nix
     ./gamemode.nix
@@ -7,6 +7,7 @@
     ./virtualiziation.nix
     ./xdg.nix
     ./zsh.nix
+    ./hyprland
   ];
 
   programs = {
@@ -16,5 +17,5 @@
     seahorse.enable = true;
   };
 
-  environment.systemPackages = [pkgs.gpu-screen-recorder];
+  environment.systemPackages = [ pkgs.gpu-screen-recorder ];
 }
