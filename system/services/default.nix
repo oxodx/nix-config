@@ -10,12 +10,8 @@
 
   hardware.brillo.enable = true;
 
-  services = {
-    dbus.implementation = "broker";
+  services.dbus.implementation = "broker";
 
-    psd = {
-      enable = true;
-      resyncTimer = "10min";
-    };
-  };
+  # Keep browser profiles on disk: PSD failed to sync the Firefox profile.
+  services.psd.enable = false;
 }
