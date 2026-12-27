@@ -64,7 +64,10 @@ hl.bind(mod .. " + SUPER_L", function()
   end
 end, { release = true })
 
-hl.bind("XF86AudioPlay", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
+-- Pause/Break is a different keysym from a dedicated media key.
+for _, key in ipairs({ "Pause", "XF86AudioPlay", "XF86AudioPause" }) do
+  hl.bind(key, hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
+end
 hl.bind("XF86AudioPrev", hl.dsp.exec_cmd("playerctl previous"), { locked = true })
 hl.bind("XF86AudioNext", hl.dsp.exec_cmd("playerctl next"), { locked = true })
 hl.bind("XF86AudioMute", hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"), { locked = true })
