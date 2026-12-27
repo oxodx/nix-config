@@ -1,4 +1,10 @@
-{
+{ pkgs, ... }: {
+  # uaccess can leave /dev/uinput looking like mode 0660 while the owning
+  # group ACL is still empty. Restore group access without removing seat ACLs.
+  services.udev.extraRules = ''
+    SUBSYSTEM=="misc", KERNEL=="uinput", RUN+="${pkgs.acl}/bin/setfacl -m g::rw /dev/uinput"
+  '';
+
   services.kanata = {
     enable = true;
     keyboards.default.config = ''
