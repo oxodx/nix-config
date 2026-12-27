@@ -3,25 +3,15 @@
   pkgs,
   config,
   ...
-}:
-let
-  firefoxSharedProfile = pkgs.symlinkJoin {
-    name = "firefox-shared-profile-${pkgs.firefox.version}";
-    paths = [ pkgs.firefox ];
-    nativeBuildInputs = [ pkgs.makeWrapper ];
-    postBuild = ''
-      wrapProgram "$out/bin/firefox" --add-flags '-P default-release'
-    '';
-  };
-in
-{
+}: {
   imports = [
     ./hardwareConfig.nix
+    ./hyprland.nix
   ];
 
   networking.hostName = "nixos";
 
-  services.xserver.videoDrivers = [ "nvidia" ];
+  services.xserver.videoDrivers = ["nvidia"];
   hardware.nvidia = {
     open = false;
     modesetting.enable = true;
@@ -34,7 +24,7 @@ in
   environment.systemPackages = with pkgs; [
     pi-coding-agent
     codex
-    firefoxSharedProfile
+    firefox
     chromium
     tor-browser
     ghostty

@@ -17,7 +17,7 @@
     ];
 
     loader = {
-      efi.canTouchEfiVariables = false;
+      efi.canTouchEfiVariables = true;
       systemd-boot.enable = true;
     };
 
