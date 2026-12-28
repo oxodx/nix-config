@@ -1,5 +1,6 @@
 {pkgs, ...}: {
   imports = [
+    ./quickshell
     ./polkitAgent.nix
     ./theme.nix
     ./hypridle.nix

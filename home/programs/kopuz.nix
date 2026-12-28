@@ -8,7 +8,7 @@
   xdg.configFile."kopuz/settings.toml".source =
     (pkgs.formats.toml {}).generate "kopuz.toml" {
       language = "en";
-      cover_art_background = true;
+      cover_art_background = false;
       cover_art_blur = 40;
       theme = "catppuccin";
       log_collection_enabled = false;

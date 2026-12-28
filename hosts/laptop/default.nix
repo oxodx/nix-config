@@ -25,7 +25,6 @@
     codex
     tor-browser
     kdePackages.konsole
-    quickshell
     wineWow64Packages.stable
     packwiz
     neovim
