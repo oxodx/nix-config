@@ -51,7 +51,6 @@
     eza
     fastfetch
     glow
-    starship
     zoxide
     wl-clipboard
     wget
