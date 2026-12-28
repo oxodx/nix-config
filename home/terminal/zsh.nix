@@ -6,7 +6,7 @@
 }: {
   programs.zsh = {
     enable = true;
-    autosuggestions.enable = true;
+    autosuggestion.enable = true;
     autocd = true;
     dotDir = "${config.xdg.configHome}/zsh";
     history = {
