@@ -47,5 +47,7 @@
     treefmt-nix.inputs.nixpkgs.follows = "nixpkgs";
     kopuz.url = "github:temidaradev/kopuz";
     kopuz.inputs.nixpkgs.follows = "nixpkgs";
+    agenix.url = "github:ryantm/agenix";
+    agenix.inputs.nixpkgs.follows = "nixpkgs";
   };
 }
