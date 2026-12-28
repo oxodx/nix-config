@@ -1,7 +1,7 @@
 {pkgs, ...}: {
   users.users.oxod = {
     isNormalUser = true;
-    shell = pkgs.fish;
+    shell = pkgs.zsh;
     extraGroups = [
       "gamemode"
       "i2c"

@@ -17,7 +17,6 @@
     modesetting.enable = true;
     package = config.boot.kernelPackages.nvidiaPackages.stable;
   };
-  programs.fish.enable = true;
   programs.direnv.enable = true;
   services.mullvad-vpn.enable = true;
   services.mullvad-vpn.gui.enable = true;
@@ -51,7 +50,6 @@
     eza
     fastfetch
     glow
-    zoxide
     wl-clipboard
     wget
     unzip
