@@ -1,5 +1,6 @@
 {config, ...}: {
   imports = [
+    ./programs
     ./ghostty.nix
     ./starship.nix
     ./zsh.nix

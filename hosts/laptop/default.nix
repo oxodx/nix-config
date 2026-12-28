@@ -45,9 +45,6 @@
     stylua
     nixd
     alejandra
-    btop
-    htop
-    eza
     fastfetch
     glow
     wl-clipboard
