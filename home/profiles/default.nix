@@ -1,7 +1,6 @@
 {
   main = [
     ../.
-
-    ../programs/defaults.nix
+    ../programs
   ];
 }

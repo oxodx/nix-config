@@ -24,14 +24,11 @@
   environment.systemPackages = with pkgs; [
     pi-coding-agent
     codex
-    firefox
     chromium
     tor-browser
     ghostty
     kdePackages.konsole
-    prismlauncher
     quickshell
-    gamescope
     wineWow64Packages.stable
     packwiz
     git

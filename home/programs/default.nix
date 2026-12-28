@@ -1,9 +1,18 @@
 {pkgs, ...}: {
-  imports = [];
+  imports = [
+    ./wayland
+    ./browsers/chromium.nix
+    ./browsers/firefox.nix
+    ./media.nix
+    ./gtk.nix
+    ./office.nix
+    ./games.nix
+  ];
 
   home.packages = with pkgs; [
     halloy
     signal-desktop
+    telegram-desktop
     element-desktop
     gnome-calculator
     gnome-control-center
