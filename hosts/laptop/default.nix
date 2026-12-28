@@ -26,7 +26,6 @@
     codex
     chromium
     tor-browser
-    ghostty
     kdePackages.konsole
     quickshell
     wineWow64Packages.stable

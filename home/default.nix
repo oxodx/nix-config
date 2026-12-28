@@ -1,6 +1,4 @@
 {
-  imports = [ ];
-
   home = {
     username = "oxod";
     homeDirectory = "/home/oxod";

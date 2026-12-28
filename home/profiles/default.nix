@@ -2,5 +2,7 @@
   main = [
     ../.
     ../programs
+    ../services
+    ../terminal
   ];
 }
