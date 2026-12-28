@@ -3,10 +3,9 @@
   pkgs,
   config,
   ...
-}:
-{
+}: {
   environment.etc."xdg/hypr/variables.lua".text = ''
-    cursorName = "Bibeta-Modern-Classic-Hyprcursor"
+    cursorName = "Bibata-Modern-Classic-Hyprcursor"
     cursorSize = "16"
 
     rounding = 10
