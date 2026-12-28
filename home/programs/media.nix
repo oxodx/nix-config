@@ -1,15 +1,11 @@
-{
-  self,
-  pkgs,
-  inputs,
-  ...
-}: {
+{pkgs, ...}: {
+  imports = [./kopuz.nix];
+
   home.packages = with pkgs; [
     pulsemixer
     pwvucontrol
     crosspipe
     amberol
-    kopuz
     loupe
     celluloid
     stremio-linux-shell

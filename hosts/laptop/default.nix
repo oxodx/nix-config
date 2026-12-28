@@ -23,15 +23,12 @@
   environment.systemPackages = with pkgs; [
     pi-coding-agent
     codex
-    chromium
     tor-browser
     kdePackages.konsole
     quickshell
     wineWow64Packages.stable
     packwiz
-    git
     neovim
-    vim
     nano
     lazygit
     nodejs
@@ -43,8 +40,6 @@
     luaPackages.luacheck
     shfmt
     stylua
-    nixd
-    alejandra
     fastfetch
     glow
     wl-clipboard
