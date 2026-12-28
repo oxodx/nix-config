@@ -2,7 +2,10 @@
   imports = [
     ./ghostty.nix
     ./starship.nix
+    ./zsh.nix
   ];
+
+  programs.zoxide.enable = true;
 
   home.sessionVariables = {
     LESSHISTFILE = "${config.xdg.cacheHome}/less/history";
