@@ -3,6 +3,5 @@
     ../.
     ../programs
     ../services
-    ../terminal
   ];
 }

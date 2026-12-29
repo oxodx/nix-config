@@ -1,10 +1,4 @@
-{
-  pkgs,
-  mylib,
-  ...
-}: {
-  imports = mylib.scanPaths ./.;
-
+{pkgs, ...}: {
   home.packages = with pkgs; [
     pulsemixer
     pwvucontrol
@@ -14,6 +8,10 @@
     celluloid
     stremio-linux-shell
     transmission_4-gtk
+    ffmpeg-full
+    viu
+    imagemagick
+    graphviz
   ];
 
   programs.mpv = {

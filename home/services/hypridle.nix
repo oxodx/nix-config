@@ -2,7 +2,6 @@
   lib,
   pkgs,
   config,
-  inputs,
   ...
 }: let
   lock = "${pkgs.systemd}/bin/loginctl lock-session";
