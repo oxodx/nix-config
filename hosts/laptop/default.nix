@@ -18,23 +18,9 @@
   services.mullvad-vpn.enable = true;
   services.mullvad-vpn.gui.enable = true;
   environment.systemPackages = with pkgs; [
-    pi-coding-agent
-    codex
     tor-browser
-    kdePackages.konsole
-    wineWow64Packages.stable
     packwiz
-    nano
     lazygit
-    nodejs
-    rustc
-    cargo
-    gcc
-    (lib.lowPrio clang)
-    lua-language-server
-    luaPackages.luacheck
-    shfmt
-    stylua
     fastfetch
     glow
     wl-clipboard
