@@ -59,7 +59,6 @@
       "text/html" = browser;
       "text/plain" = ["neovim"];
       "inode/directory" = ["yazi"];
-      "x-scheme-handler/magnet" = ["transmission-gtk"];
       "x-scheme-handler/tg" = ["org.telegram.desktop"];
       "x-scheme-handler/tonsite" = ["org.telegram.desktop"];
     }

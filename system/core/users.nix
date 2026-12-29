@@ -9,7 +9,6 @@
       "libvirtd"
       "networkmanager"
       "plugdev"
-      "transmission"
       "uinput"
       "video"
       "docker"

@@ -7,7 +7,6 @@
     loupe
     celluloid
     stremio-linux-shell
-    transmission_4-gtk
     ffmpeg-full
     viu
     imagemagick
