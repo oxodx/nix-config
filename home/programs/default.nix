@@ -16,6 +16,27 @@
     yt-dlp
     git-trim
     gitleaks
+    nil
+    alejandra
+    nixd
+    statix
+    deadnix
+    nixfmt
+    terraform-ls
+    jsonnet
+    jsonnet-language-server
+    taplo
+    yaml-language-server
+    actionlint
+    hadolint
+    docker-language-server
+    actionlint
+    dockerfile-language-server
+    marksman
+    pandoc
+    hugo
+    sqlfluff
+    buf
   ];
 
   home.sessionVariables = {
