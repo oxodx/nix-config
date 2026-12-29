@@ -42,6 +42,8 @@ in {
       qt6.qtdeclarative # qmlls
     ];
     userSettings = {
+      tab_size = 2;
+      hard_tabs = false;
       format_on_save = "on";
       formatter = "language_server";
       languages = lib.recursiveUpdate (prettierLanguages // prettierCliLanguages) {
@@ -80,7 +82,6 @@ in {
           ];
         };
         Rust = {
-          hard_tabs = false;
           formatter.language_server.name = "rust-analyzer";
           language_servers = [
             "rust-analyzer"
