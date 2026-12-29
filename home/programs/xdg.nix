@@ -1,28 +1,9 @@
 {
   pkgs,
-  inputs,
   config,
   ...
 }: let
-  kopuz = inputs.kopuz.packages.${pkgs.stdenv.hostPlatform.system}.kopuz;
   browser = ["firefox"];
-  urlRouter = pkgs.writeShellScriptBin "url-router" ''
-    case "$1" in
-      ytmusic://*) set -- "https://''${1#ytmusic://}" ;;
-    esac
-    case "$1" in
-      https://music.youtube.com/*)
-        video='[?&]v=([A-Za-z0-9_-]+)'
-        list='[?&]list=([A-Za-z0-9_-]+)'
-        if [[ "$1" =~ $video ]]; then
-          exec ${kopuz}/bin/kopuz "kopuz://play/track/''${BASH_REMATCH[1]}"
-        elif [[ "$1" =~ $list ]]; then
-          exec ${kopuz}/bin/kopuz "kopuz://play/playlist/''${BASH_REMATCH[1]}"
-        fi
-        exec ${kopuz}/bin/kopuz ;;
-      *) exec ${pkgs.gtk3}/bin/gtk-launch ${builtins.head browser} "$@" ;;
-    esac
-  '';
   imageViewer = ["org.gnome.Loupe"];
   videoPlayer = ["io.github.celluloid_player.Celluloid"];
   audioPlayer = ["io.bassi.Amberol"];
@@ -67,17 +48,10 @@
       "about"
       "chrome"
       "ftp"
+      "http"
+      "https"
       "unknown"
-    ])
-    // (
-      xdgAssociations "x-scheme-handler"
-      ["url-router"]
-      [
-        "http"
-        "https"
-        "ytmusic"
-      ]
-    );
+    ]);
 
   associations = builtins.mapAttrs (_: v: (map (e: "${e}.desktop") v)) (
     {
@@ -98,18 +72,6 @@ in {
   xdg = {
     enable = true;
     cacheHome = config.home.homeDirectory + "/.local/cache";
-
-    desktopEntries.url-router = {
-      name = "URL Router";
-      exec = "${urlRouter}/bin/url-router %u";
-      terminal = false;
-      noDisplay = true;
-      mimeType = [
-        "x-scheme-handler/http"
-        "x-scheme-handler/https"
-        "x-scheme-handler/ytmusic"
-      ];
-    };
 
     mimeApps = {
       enable = true;

@@ -5,7 +5,7 @@
   ...
 }: let
   cfg = config.programs.git;
-  identities = import ../../../secrets/identities.nix;
+  identities = import ../../secrets/identities.nix;
   signerKeys = [identities.oxod-laptop];
 in {
   home.packages = [pkgs.gh];
