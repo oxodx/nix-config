@@ -22,7 +22,7 @@
 
     specialArgs = {
       inherit inputs self;
-      localLib = import ../lib {inherit (inputs.nixpkgs) lib;};
+      mylib = import ../lib {inherit (inputs.nixpkgs) lib;};
     };
   in {
     laptop = nixosSystem {

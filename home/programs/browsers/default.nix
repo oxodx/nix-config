@@ -1,3 +1,3 @@
-{localLib, ...}: {
-  imports = localLib.scanPaths ./.;
+{mylib, ...}: {
+  imports = mylib.scanPaths ./.;
 }
