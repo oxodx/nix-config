@@ -1,9 +1,8 @@
 {pkgs, ...}: {
   imports = [
     ./wayland
-    ./browsers/chromium.nix
-    ./browsers/firefox.nix
-    ./media.nix
+    ./browsers
+    ./media
     ./gtk.nix
     ./office.nix
     ./games.nix

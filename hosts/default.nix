@@ -20,7 +20,10 @@
 
     defaults = import mod;
 
-    specialArgs = {inherit inputs self;};
+    specialArgs = {
+      inherit inputs self;
+      localLib = import ../lib {inherit (inputs.nixpkgs) lib;};
+    };
   in {
     laptop = nixosSystem {
       inherit specialArgs;
