@@ -1,4 +1,6 @@
-{
+{inputs, ...}: {
+  imports = [inputs.catppuccin.homeModules.catppuccin];
+
   home = {
     username = "oxod";
     homeDirectory = "/home/oxod";
