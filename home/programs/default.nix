@@ -7,6 +7,7 @@
     ./gtk.nix
     ./office.nix
     ./games.nix
+    ./zeditor.nix
   ];
 
   home.packages = with pkgs; [

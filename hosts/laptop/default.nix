@@ -27,7 +27,6 @@
     kdePackages.konsole
     wineWow64Packages.stable
     packwiz
-    neovim
     nano
     lazygit
     nodejs

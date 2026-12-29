@@ -1,15 +1,8 @@
 {
-  lib,
   pkgs,
   config,
   ...
 }: {
-  services.darkman.scripts.gtk3 = ''
-    variant""
-    [ "$1" = "dark" ] && variant="-dark"
-    ${lib.getExe' pkgs.glib "gsettings"} set org.gnome.desktop.interface gtk-theme "adw-gtk3$variant" || true
-  '';
-
   home.pointerCursor = {
     enable = true;
     package = pkgs.bibata-cursors;

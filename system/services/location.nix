@@ -8,10 +8,6 @@
     submissionNick = "geoclue";
 
     appConfig = {
-      darkman = {
-        isAllowed = true;
-        isSystem = false;
-      };
       gammastep = {
         isAllowed = true;
         isSystem = false;

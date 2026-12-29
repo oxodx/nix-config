@@ -1,9 +1,4 @@
-{
-  lib,
-  pkgs,
-  config,
-  ...
-}: {
+{pkgs, ...}: {
   home.packages = with pkgs; [
     libreoffice
     obsidian
@@ -27,7 +22,7 @@
       scroll-step = "100";
       zoom-min = "10";
     };
-    extraConfig = "include theme";
+    extraConfig = "include onedark";
   };
 
   xdg.configFile = {
@@ -96,14 +91,4 @@
       set recolor-keephue "true"
     '';
   };
-
-  home.activation.zathuraTheme = lib.hm.dag.entryAfter ["writeBoundary"] ''
-    tgt="${config.xdg.configHome}/zathura/theme"
-    [ -e "$tgt" ] || run ln -sf onedark "$tgt"
-  '';
-
-  services.darkman.scripts.zathura = ''
-    if [ "$1" = "light" ]; then variant=onelight; else variant=onedark; fi
-    ln -sf "$variant" "${config.xdg.configHome}/zathura/theme"
-  '';
 }

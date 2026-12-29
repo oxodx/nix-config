@@ -26,14 +26,47 @@
     alejandra
     statix
     nixd
+    nix-output-monitor
+    nix-index
+    nix-tree
+    gnupg
+    neovim
   ];
 
   programs = {
-    eza.enable = true;
+    eza = {
+      enable = true;
+      git = true;
+      icons = "auto";
+    };
+    zoxide = {
+      enable = true;
+      enableBashIntegration = true;
+      enableZshIntegration = true;
+    };
+    atuin = {
+      enable = true;
+      enableBashIntegration = true;
+      enableZshIntegration = true;
+    };
     direnv = {
       enable = true;
       nix-direnv.enable = true;
       enableZshIntegration = true;
+    };
+    tealdeer = {
+      enable = true;
+      enableAutoUpdates = true;
+      settings = {
+        display = {
+          compact = false;
+          use_pager = true;
+        };
+        updates = {
+          auto_update = false;
+          auto_update_interval_hours = 720;
+        };
+      };
     };
     skim = {
       enable = true;

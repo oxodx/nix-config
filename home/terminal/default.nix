@@ -6,8 +6,6 @@
     ./zsh.nix
   ];
 
-  programs.zoxide.enable = true;
-
   home.sessionVariables = {
     LESSHISTFILE = "${config.xdg.cacheHome}/less/history";
     LESSKEY = "${config.xdg.configHome}/less/lesskey";
