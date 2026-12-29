@@ -49,5 +49,13 @@
     treefmt-nix.inputs.nixpkgs.follows = "nixpkgs";
     agenix.url = "github:ryantm/agenix";
     agenix.inputs.nixpkgs.follows = "nixpkgs";
+    mattpocock-skills.url = "github:mattpocock/skills/v1.3.2";
+    mattpocock-skills.flake = false;
+    i-have-adhd.url = "github:ayghri/i-have-adhd/v0.5.0";
+    i-have-adhd.flake = false;
+    humanizer.url = "github:blader/humanizer/v5.0.2";
+    humanizer.flake = false;
+    ponytail.url = "github:DietrichGebert/ponytail/v5.4.0";
+    ponytail.flake = false;
   };
 }

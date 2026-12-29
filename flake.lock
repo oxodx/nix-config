@@ -117,6 +117,57 @@
         "type": "github"
       }
     },
+    "humanizer": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1797724065,
+        "narHash": "sha256-LkiE6+WiOdE63mXAQ8EtwQYUcwnTrd+umYNxEWCXtfU=",
+        "owner": "blader",
+        "repo": "humanizer",
+        "rev": "772ddef05eaca885ea74a24eb3ff56c96a200a3b",
+        "type": "github"
+      },
+      "original": {
+        "owner": "blader",
+        "ref": "v5.0.2",
+        "repo": "humanizer",
+        "type": "github"
+      }
+    },
+    "i-have-adhd": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796533499,
+        "narHash": "sha256-ptb/D+74lo0JKse+QCCSVxWzhlqYbqY71lbrulchvNM=",
+        "owner": "ayghri",
+        "repo": "i-have-adhd",
+        "rev": "8347fdd7968f65f25748708f3baa59626b42dce5",
+        "type": "github"
+      },
+      "original": {
+        "owner": "ayghri",
+        "ref": "v0.5.0",
+        "repo": "i-have-adhd",
+        "type": "github"
+      }
+    },
+    "mattpocock-skills": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1793269649,
+        "narHash": "sha256-ej0ATi0BWaAx+83dBwgCQxr9J2L2qEwKhUIeIRJ03Go=",
+        "owner": "mattpocock",
+        "repo": "skills",
+        "rev": "d1478fcb140db0b93c0c8df17bcfd311844749d0",
+        "type": "github"
+      },
+      "original": {
+        "owner": "mattpocock",
+        "ref": "v1.3.2",
+        "repo": "skills",
+        "type": "github"
+      }
+    },
     "nixpkgs": {
       "locked": {
         "lastModified": 1798133650,
@@ -149,6 +200,23 @@
         "type": "github"
       }
     },
+    "ponytail": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1797049097,
+        "narHash": "sha256-kNRJM+H0I8UQxFu32lFKUZIgwU7jwZzi5vlVH7XzuAg=",
+        "owner": "DietrichGebert",
+        "repo": "ponytail",
+        "rev": "4b36f09c2754e7663f93afe1ee8b79b684e59356",
+        "type": "github"
+      },
+      "original": {
+        "owner": "DietrichGebert",
+        "ref": "v5.4.0",
+        "repo": "ponytail",
+        "type": "github"
+      }
+    },
     "root": {
       "inputs": {
         "agenix": "agenix",
@@ -156,8 +224,12 @@
         "flake-parts": "flake-parts",
         "git-hooks": "git-hooks",
         "home-manager": "home-manager",
+        "humanizer": "humanizer",
+        "i-have-adhd": "i-have-adhd",
+        "mattpocock-skills": "mattpocock-skills",
         "nixpkgs": "nixpkgs",
         "nixpkgs-stable": "nixpkgs-stable",
+        "ponytail": "ponytail",
         "treefmt-nix": "treefmt-nix"
       }
     },
