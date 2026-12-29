@@ -1,14 +1,9 @@
-{ pkgs, ... }: {
-  imports = [
-    ./fonts.nix
-    ./gamemode.nix
-    ./games.nix
-    ./homeManager.nix
-    ./virtualiziation.nix
-    ./xdg.nix
-    ./zsh.nix
-    ./hyprland
-  ];
+{
+  pkgs,
+  mylib,
+  ...
+}: {
+  imports = mylib.scanPaths ./.;
 
   programs = {
     dconf.enable = true;
@@ -17,5 +12,5 @@
     seahorse.enable = true;
   };
 
-  environment.systemPackages = [ pkgs.gpu-screen-recorder ];
+  environment.systemPackages = [pkgs.gpu-screen-recorder];
 }

@@ -1,15 +1,12 @@
 {
   lib,
   pkgs,
+  mylib,
   config,
   inputs,
   ...
 }: {
-  imports = [
-    ./nh.nix
-    ./nixpkgs.nix
-    ./substituters.nix
-  ];
+  imports = mylib.scanPaths ./.;
 
   environment.systemPackages = [pkgs.git];
 

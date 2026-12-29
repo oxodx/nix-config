@@ -1,13 +1,9 @@
-{pkgs, ...}: {
-  imports = [
-    ./wayland
-    ./browsers
-    ./media
-    ./gtk.nix
-    ./office.nix
-    ./games.nix
-    ./zeditor.nix
-  ];
+{
+  pkgs,
+  mylib,
+  ...
+}: {
+  imports = mylib.scanPaths ./.;
 
   home.packages = with pkgs; [
     halloy

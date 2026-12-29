@@ -1,8 +1,9 @@
-{pkgs, ...}: {
-  imports = [
-    ./hyprlock.nix
-    ./wlogout.nix
-  ];
+{
+  pkgs,
+  mylib,
+  ...
+}: {
+  imports = mylib.scanPaths ./.;
 
   home.packages = with pkgs; [
     grim

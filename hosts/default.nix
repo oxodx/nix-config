@@ -16,10 +16,6 @@
       };
     };
 
-    mod = "${self}/system";
-
-    defaults = import mod;
-
     specialArgs = {
       inherit inputs self;
       mylib = import ../lib {inherit (inputs.nixpkgs) lib;};
@@ -27,13 +23,12 @@
   in {
     laptop = nixosSystem {
       inherit specialArgs;
-      modules =
-        defaults
-        ++ [
-          ./laptop
+      modules = [
+        ../system
+        ./laptop
 
-          (hm homeImports.main)
-        ];
+        (hm homeImports.main)
+      ];
     };
   };
 }

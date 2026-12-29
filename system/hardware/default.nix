@@ -1,9 +1,5 @@
-{
-  imports = [
-    ./bluetooth.nix
-    ./brightness.nix
-    ./graphics.nix
-  ];
+{mylib, ...}: {
+  imports = mylib.scanPaths ./.;
 
   services.fwupd.enable = true;
 }

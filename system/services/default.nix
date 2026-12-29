@@ -1,12 +1,5 @@
-{
-  imports = [
-    ./gnome.nix
-    ./greetd.nix
-    ./katana.nix
-    ./location.nix
-    ./pipewire.nix
-    ./power.nix
-  ];
+{mylib, ...}: {
+  imports = mylib.scanPaths ./.;
 
   hardware.brillo.enable = true;
 

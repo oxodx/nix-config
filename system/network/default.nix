@@ -1,13 +1,10 @@
 {
   self,
   pkgs,
+  mylib,
   ...
 }: {
-  imports = [
-    ./avahi.nix
-    ./tailscale.nix
-    ./syncthing.nix
-  ];
+  imports = mylib.scanPaths ./.;
 
   networking = {
     nameservers = ["9.9.9.9#dns.quad9.net"];

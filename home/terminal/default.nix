@@ -1,10 +1,9 @@
-{config, ...}: {
-  imports = [
-    ./programs
-    ./ghostty.nix
-    ./starship.nix
-    ./zsh.nix
-  ];
+{
+  mylib,
+  config,
+  ...
+}: {
+  imports = mylib.scanPaths ./.;
 
   home.sessionVariables = {
     LESSHISTFILE = "${config.xdg.cacheHome}/less/history";

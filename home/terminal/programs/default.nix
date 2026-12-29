@@ -1,11 +1,9 @@
-{pkgs, ...}: {
-  imports = [
-    ./bat.nix
-    ./btop.nix
-    ./git.nix
-    ./xdg.nix
-    ./yazi.nix
-  ];
+{
+  pkgs,
+  mylib,
+  ...
+}: {
+  imports = mylib.scanPaths ./.;
 
   home.packages = with pkgs; [
     zip

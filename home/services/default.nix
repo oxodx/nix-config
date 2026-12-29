@@ -1,10 +1,9 @@
-{pkgs, ...}: {
-  imports = [
-    ./quickshell
-    ./polkitAgent.nix
-    ./theme.nix
-    ./hypridle.nix
-  ];
+{
+  pkgs,
+  mylib,
+  ...
+}: {
+  imports = mylib.scanPaths ./.;
 
   home.packages = [pkgs.playerctl];
 

@@ -1,8 +1,3 @@
-[
-  ./core
-  ./nix
-  ./hardware
-  ./network
-  ./programs
-  ./services
-]
+{mylib, ...}: {
+  imports = mylib.scanPaths ./.;
+}

@@ -1,9 +1,9 @@
-{lib, ...}: {
-  imports = [
-    ./boot.nix
-    ./security.nix
-    ./users.nix
-  ];
+{
+  lib,
+  mylib,
+  ...
+}: {
+  imports = mylib.scanPaths ./.;
 
   documentation.dev.enable = true;
 

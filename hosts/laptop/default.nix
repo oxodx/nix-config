@@ -1,13 +1,11 @@
 {
   lib,
   pkgs,
+  mylib,
   config,
   ...
 }: {
-  imports = [
-    ./hardwareConfig.nix
-    ./hyprland.nix
-  ];
+  imports = mylib.scanPaths ./.;
 
   networking.hostName = "nixos";
 
@@ -17,7 +15,6 @@
     modesetting.enable = true;
     package = config.boot.kernelPackages.nvidiaPackages.stable;
   };
-  programs.direnv.enable = true;
   services.mullvad-vpn.enable = true;
   services.mullvad-vpn.gui.enable = true;
   environment.systemPackages = with pkgs; [

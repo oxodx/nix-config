@@ -1,5 +1,9 @@
-{pkgs, ...}: {
-  imports = [./kopuz.nix];
+{
+  pkgs,
+  mylib,
+  ...
+}: {
+  imports = mylib.scanPaths ./.;
 
   home.packages = with pkgs; [
     pulsemixer
