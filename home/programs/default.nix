@@ -1,9 +1,22 @@
 {
+  pkgs,
   mylib,
   config,
   ...
 }: {
   imports = mylib.scanPaths ./.;
+
+  home.packages = with pkgs; [
+    colmena
+    pgcli
+    sqlite
+    visidata
+    minicom
+    python313Packages.huggingface-hub
+    yt-dlp
+    git-trim
+    gitleaks
+  ];
 
   home.sessionVariables = {
     LESSHISTFILE = "${config.xdg.cacheHome}/less/history";
