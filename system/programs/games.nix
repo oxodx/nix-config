@@ -1,4 +1,6 @@
 {pkgs, ...}: {
+  environment.systemPackages = [pkgs.dolphin-emu];
+
   programs = {
     gamescope = {
       enable = true;
