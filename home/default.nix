@@ -5,10 +5,6 @@
     username = "oxod";
     homeDirectory = "/home/oxod";
     stateVersion = "26.11";
-    extraOutputsToInstall = [
-      "doc"
-      "devdoc"
-    ];
   };
 
   manual = {
