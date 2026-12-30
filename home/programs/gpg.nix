@@ -1,7 +1,8 @@
 {
-  config,
   lib,
   pkgs,
+  mylib,
+  config,
   ...
 }: let
   cfg = config.programs.gpg;
@@ -11,7 +12,7 @@
   backup = ../../secrets/git-signing.age;
 in {
   programs.gpg = {
-    publicKeys = [{source = ../../secrets/git-signing.asc;}];
+    publicKeys = [{source = mylib.relativeToRoot "secrets/git-signing.asc";}];
     settings = {
       no-greeting = true;
       no-emit-version = true;
