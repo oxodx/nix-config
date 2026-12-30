@@ -3,10 +3,12 @@
 
   programs.starship = {
     enable = true;
-    enableBashIntegration = true;
-    enableZshIntegration = true;
+    enableBashIntegration = config.programs.bash.enable;
+    enableFishIntegration = config.programs.fish.enable;
+    enableZshIntegration = config.programs.zsh.enable;
     settings = {
       "$schema" = "https://starship.rs/config-schema.json";
+      command_timeout = 1000;
       character = {
         success_symbol = "[›](bold green)";
         error_symbol = "[›](bold red)";
