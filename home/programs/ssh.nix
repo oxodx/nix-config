@@ -25,6 +25,7 @@
         HostName = "ssh.github.com";
         Port = 443;
         User = "git";
+        IdentityFile = "~/.ssh/git";
         IdentitiesOnly = true;
       };
       "192.168.*" = {
