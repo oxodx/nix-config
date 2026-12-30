@@ -12,6 +12,12 @@ in {
 
   home.sessionVariables.DELTA_PAGER = "less -R";
 
+  programs.gpg.enable = true;
+  services.gpg-agent = {
+    enable = true;
+    pinentry.package = pkgs.pinentry-curses;
+  };
+
   programs.git = {
     enable = true;
     ignores = [
@@ -23,9 +29,9 @@ in {
       "node_modules"
     ];
     signing = {
-      key = "${config.home.homeDirectory}/.ssh/laptop_ed25519";
+      key = "92F65E9A4CDB4C56B450F7120BF6995E21C9866D";
       signByDefault = true;
-      format = "ssh";
+      format = "openpgp";
     };
     settings = {
       alias = let

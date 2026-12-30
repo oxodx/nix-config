@@ -72,7 +72,7 @@
         print -n "\e]133;C\e\\"
       }
 
-      ${lib.optionalString config.services.gpg-agent.enable ''
+      ${lib.optionalString (config.services.gpg-agent.enable && config.services.gpg-agent.enableSshSupport) ''
         gnupg_path=$(ls $XDG_RUNTIME_DIR/gnupg)
         export SSH_AUTH_SOCK="$XDG_RUNTIME_DIR/gnupg/$gnupg_path/S.gpg-agent.ssh"
       ''}
