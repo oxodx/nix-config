@@ -1,11 +1,5 @@
-{
-  pkgs,
-  mylib,
-  ...
-}: {
+{mylib, ...}: {
   imports = mylib.scanPaths ./.;
-
-  home.packages = [pkgs.playerctl];
 
   services = {
     udiskie.enable = true;

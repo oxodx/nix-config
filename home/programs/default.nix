@@ -16,12 +16,13 @@
     yt-dlp
     git-trim
     gitleaks
-    nil
+
     alejandra
     nixd
     statix
     deadnix
     nixfmt
+
     terraform-ls
     jsonnet
     jsonnet-language-server
@@ -30,13 +31,13 @@
     actionlint
     hadolint
     docker-language-server
-    actionlint
     dockerfile-language-server
     marksman
     pandoc
     hugo
     sqlfluff
     buf
+
     cmake
     (cmake-language-server.override {
       # The formatter wheel declares its distribution as cmakelang.
@@ -48,6 +49,7 @@
     gdb
     clang-tools
     lldb
+
     uv
     (python313.withPackages (
       ps:
@@ -65,27 +67,32 @@
           protobuf
         ]
     ))
+
     rustc
     rust-analyzer
     cargo
     rustfmt
     clippy
+
     go
     gomodifytags
     iferr
     impl
     gopls
     delve
+
     jdk25
     gradle
     maven
     spring-boot-cli
     jdt-language-server
+
     stylua
     lua-language-server
     bash-language-server
     shellcheck
     shfmt
+
     nodejs_24
     pnpm
     typescript
@@ -96,6 +103,7 @@
     emmet-ls
     proselint
     prettier
+
     ripgrep
     age
     sops

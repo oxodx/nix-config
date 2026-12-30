@@ -1,8 +1,4 @@
-{
-  pkgs,
-  mylib,
-  ...
-}: {
+{mylib, ...}: {
   imports = mylib.scanPaths ./.;
 
   programs = {
@@ -11,6 +7,4 @@
     kdeconnect.enable = true;
     seahorse.enable = true;
   };
-
-  environment.systemPackages = [pkgs.gpu-screen-recorder];
 }
