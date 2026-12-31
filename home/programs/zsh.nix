@@ -81,17 +81,16 @@
       source $XDG_CONFIG_HOME/zsh/zlong_alert.zsh
     '';
 
-    shellAliases =
-      {
-        grep = "grep --color";
-        ip = "ip --color";
-        l = "eza -l";
-        la = "eza -la";
-        md = "mkdir -p";
-        us = "systemctl --user";
-        rs = "sudo systemctl";
-      }
-      // lib.optionalAttrs config.programs.bat.enable {cat = "bat";};
+    shellAliases = {
+      cat = "bat";
+      grep = "grep --color";
+      ip = "ip --color";
+      l = "eza -l";
+      la = "eza -la";
+      md = "mkdir -p";
+      us = "systemctl --user";
+      rs = "sudo systemctl";
+    };
     shellGlobalAliases = {
       eza = "eza --icons --git";
     };

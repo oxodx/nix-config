@@ -1,16 +1,7 @@
 {
-  lib,
-  config,
-  ...
-}: {
-  programs.ghostty = {
-    enable = true;
-    enableZshIntegration = true;
-    settings = {
-      font-family = "JetBrains Mono Nerd Font";
-      font-size = lib.mkDefault 13;
-      theme = "TokyoNight";
-      command = "${lib.getExe config.programs.zsh.package}";
-    };
-  };
+  programs.zsh.initContent = ''
+    if [[ -r "$GHOSTTY_RESOURCES_DIR"/shell-integration/zsh/ghostty-integration ]]; then
+      source "$GHOSTTY_RESOURCES_DIR"/shell-integration/zsh/ghostty-integration
+    fi
+  '';
 }

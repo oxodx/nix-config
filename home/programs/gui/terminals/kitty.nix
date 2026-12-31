@@ -1,18 +1,10 @@
 {
-  lib,
-  config,
-  ...
-}: {
-  programs.kitty = {
-    enable = true;
-    font = {
-      name = "JetBrains Mono Nerd Font";
-      size = lib.mkDefault 13;
-    };
-    settings = {
-      hide_window_decorations = "yes";
-      theme = "TokyoNight";
-      shell = "${lib.getExe config.programs.zsh.package}";
-    };
-  };
+  programs.zsh.initContent = ''
+    if [[ -n "$KITTY_INSTALLATION_DIR" ]]; then
+      export KITTY_SHELL_INTEGRATION="no-rc"
+      autoload -Uz -- "$KITTY_INSTALLATION_DIR"/shell-integration/zsh/kitty-integration
+      kitty-integration
+      unfunction kitty-integration
+    fi
+  '';
 }

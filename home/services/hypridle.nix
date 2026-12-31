@@ -1,9 +1,4 @@
-{
-  lib,
-  pkgs,
-  config,
-  ...
-}: let
+{pkgs, ...}: let
   lock = "${pkgs.systemd}/bin/loginctl lock-session";
   dpms = action: ''hyprctl dispatch 'hl.dsp.dpms({action = "${action}"})''\''';
   timeout = 300;
@@ -14,7 +9,7 @@ in {
       general = {
         before_sleep_cmd = lock;
         after_sleep_cmd = dpms "enable";
-        lock_cmd = "pgrep hyprlock || ${lib.getExe config.programs.hyprlock.package}";
+        lock_cmd = "pgrep hyprlock || hyprlock";
       };
       listener = [
         {
