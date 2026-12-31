@@ -1,7 +1,7 @@
 {
   programs.chromium = {
     enable = true;
-    commandLineArgs = ["--enable-features=TouchpadOverscrollHistoryNavigation"];
+    package = null;
     extensions = [
       {id = "cjpalhdlnbpafiamejdnhcphjbkeiagm";}
     ];

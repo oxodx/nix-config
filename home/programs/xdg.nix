@@ -87,8 +87,5 @@ in {
     };
   };
 
-  home.packages = [
-    (pkgs.writeShellScriptBin "xdg-terminal-exec" ''ghostty "$@"'')
-    pkgs.xdg-utils
-  ];
+  home.packages = [pkgs.xdg-utils];
 }

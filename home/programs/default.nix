@@ -38,10 +38,6 @@
     buf
 
     cmake
-    (cmake-language-server.override {
-      # The formatter wheel declares its distribution as cmakelang.
-      cmake-format = cmake-format.overrideAttrs {pname = "cmakelang";};
-    })
     gnumake
     checkmake
     gcc
@@ -50,22 +46,6 @@
     lldb
 
     uv
-    (python313.withPackages (
-      ps:
-        with ps; [
-          ty
-          ruff
-          jupyter
-          ipython
-          pandas
-          numpy
-          requests
-          pyquery
-          pyyaml
-          toml
-          protobuf
-        ]
-    ))
 
     rustc
     rust-analyzer

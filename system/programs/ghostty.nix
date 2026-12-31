@@ -31,7 +31,12 @@
     '';
   };
 in {
-  environment.systemPackages = [ghostty];
+  environment.systemPackages = [
+    ghostty
+    (pkgs.writeShellScriptBin "xdg-terminal-exec" ''
+      exec ${lib.getExe' ghostty "ghostty"} "$@"
+    '')
+  ];
   services.dbus.packages = [ghostty];
   systemd.packages = [ghostty];
 }

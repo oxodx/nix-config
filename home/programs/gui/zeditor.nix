@@ -34,13 +34,7 @@ in {
   programs.zed-editor = {
     enable = true;
     mutableUserSettings = true;
-    extraPackages = with pkgs; [
-      clang-tools
-      lua-language-server
-      marksman
-      nixd
-      qt6.qtdeclarative # qmlls
-    ];
+    package = null;
     userSettings = {
       tab_size = 2;
       hard_tabs = false;
@@ -182,7 +176,10 @@ in {
       cli_default_open_behavior = "existing_window";
       agent.play_sound_when_agent_done = "when_hidden";
       agent_servers = {
-        opencode.type = "registry";
+        opencode = {
+          type = "registry";
+          env = import ../../../system/programs/opencode/environment.nix;
+        };
         codex-acp.type = "registry";
       };
       edit_predictions.allow_data_collection = "no";
