@@ -1,5 +1,11 @@
 {pkgs, ...}: {
-  environment.systemPackages = [pkgs.dolphin-emu];
+  environment.systemPackages = with pkgs; [
+    dolphin-emu
+    gamescope
+    mangohud
+    prismlauncher
+    lutris
+  ];
 
   programs = {
     gamescope = {

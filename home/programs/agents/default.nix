@@ -1,10 +1,5 @@
-{pkgs, ...}: {
+{
   imports = [./skills];
-
-  home.packages = with pkgs; [
-    codex
-    ctx7
-  ];
 
   home.file = {
     ".codex/AGENTS.md".source = ./rules.md;

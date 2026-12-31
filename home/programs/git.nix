@@ -8,8 +8,6 @@
   identities = import ../../secrets/identities.nix;
   signerKeys = [identities.oxod-laptop];
 in {
-  home.packages = [pkgs.gh];
-
   home.sessionVariables.DELTA_PAGER = "less -R";
 
   programs.gpg.enable = true;

@@ -1,4 +1,6 @@
 {pkgs, ...}: {
+  environment.systemPackages = [pkgs.xdg-utils];
+
   xdg.portal = {
     enable = true;
     xdgOpenUsePortal = true;

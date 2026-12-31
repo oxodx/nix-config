@@ -1,11 +1,5 @@
-{
-  pkgs,
-  config,
-  ...
-}: {
+{config, ...}: {
   catppuccin.yazi.enable = false;
-
-  home.packages = [pkgs.exiftool];
 
   programs.yazi = {
     enable = true;

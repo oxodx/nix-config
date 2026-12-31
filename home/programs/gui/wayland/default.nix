@@ -1,14 +1,5 @@
-{
-  pkgs,
-  mylib,
-  ...
-}: {
+{mylib, ...}: {
   imports = mylib.scanPaths ./.;
-
-  home.packages = with pkgs; [
-    grim
-    slurp
-  ];
 
   home.sessionVariables = {
     QT_QPA_PLATFORM = "wayland;x11";

@@ -1,8 +1,4 @@
-{
-  pkgs,
-  config,
-  ...
-}: let
+{config, ...}: let
   browser = ["firefox"];
   imageViewer = ["org.gnome.Loupe"];
   videoPlayer = ["io.github.celluloid_player.Celluloid"];
@@ -86,6 +82,4 @@ in {
       };
     };
   };
-
-  home.packages = [pkgs.xdg-utils];
 }

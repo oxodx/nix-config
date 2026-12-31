@@ -27,6 +27,7 @@
   '';
 in {
   environment.systemPackages = [
+    pkgs.exiftool
     (pkgs.symlinkJoin {
       name = "yazi";
       paths = [
