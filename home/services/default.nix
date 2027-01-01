@@ -2,13 +2,7 @@
   imports = mylib.scanPaths ./.;
 
   services = {
-    udiskie.enable = true;
     syncthing.enable = true;
-    playerctld.enable = true;
-    kdeconnect = {
-      enable = true;
-      indicator = true;
-    };
     gammastep = {
       enable = true;
       tray = true;

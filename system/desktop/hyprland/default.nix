@@ -8,10 +8,7 @@
 in {
   imports = [./variables.nix];
 
-  environment.systemPackages = [
-    inputs.self.packages.${system}.bibata-hyprcursor
-    pkgs.playerctl
-  ];
+  environment.systemPackages = [inputs.self.packages.${system}.bibata-hyprcursor];
 
   environment.pathsToLink = ["/share/icons"];
 
