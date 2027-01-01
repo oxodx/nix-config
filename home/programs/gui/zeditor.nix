@@ -178,7 +178,7 @@ in {
       agent_servers = {
         opencode = {
           type = "registry";
-          env = import ../../../system/programs/opencode/environment.nix;
+          env = import ../../../system/development/opencode/environment.nix;
         };
         codex-acp.type = "registry";
       };

@@ -8,8 +8,6 @@
 }: {
   imports = mylib.scanPaths ./.;
 
-  environment.systemPackages = [pkgs.git];
-
   nix = let
     flakeInputs = lib.filterAttrs (_: v: lib.isType "flake" v) inputs;
   in {

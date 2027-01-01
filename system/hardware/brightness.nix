@@ -32,6 +32,8 @@
     $B $ARGS $@
   '';
 in {
+  hardware.brillo.enable = true;
+
   environment.systemPackages = [
     idle-brightness
     bright

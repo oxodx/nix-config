@@ -1,4 +1,6 @@
 {pkgs, ...}: {
+  programs.seahorse.enable = true;
+
   services = {
     dbus.packages = with pkgs; [
       gcr_4

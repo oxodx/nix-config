@@ -1,4 +1,6 @@
-{
+{config, ...}: {
+  environment.systemPackages = [config.boot.kernelPackages.cpupower];
+
   services = {
     logind.settings.Login.HandlePowerKey = "suspend";
 

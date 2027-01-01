@@ -6,6 +6,7 @@
   imports = mylib.scanPaths ./.;
 
   documentation.dev.enable = true;
+  services.dbus.implementation = "broker";
 
   i18n = {
     defaultLocale = "en_US.UTF-8";

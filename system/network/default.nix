@@ -1,5 +1,4 @@
 {
-  self,
   pkgs,
   mylib,
   ...
@@ -19,21 +18,9 @@
     };
   };
 
-  services = {
-    openssh = {
-      enable = true;
-      settings.UseDns = true;
-      knownHosts = let
-        ids = import "${self}/secrets/identities.nix";
-      in {
-        laptop.publicKey = ids.laptop;
-      };
-    };
-
-    resolved = {
-      enable = true;
-      settings.Resolve.DNSOverTLS = "opportunistic";
-    };
+  services.resolved = {
+    enable = true;
+    settings.Resolve.DNSOverTLS = "opportunistic";
   };
 
   systemd.services.NetworkManager-wait-online.serviceConfig.ExecStart = [

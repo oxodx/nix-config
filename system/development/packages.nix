@@ -3,12 +3,7 @@
     colmena
     pgcli
     sqlite
-    visidata
-    minicom
     python313Packages.huggingface-hub
-    git-trim
-    gitleaks
-    gh
 
     alejandra
     nixd
@@ -78,9 +73,5 @@
 
     codex
     ctx7
-    ripgrep
-    age
-    sops
-    rclone
   ];
 }

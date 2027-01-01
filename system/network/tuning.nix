@@ -23,6 +23,4 @@
     "net.ipv4.tcp_congestion_control" = "bbr";
     "net.core.default_qdisc" = "fq";
   };
-
-  security.rtkit.enable = true;
 }

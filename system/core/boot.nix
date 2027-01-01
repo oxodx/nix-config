@@ -1,7 +1,6 @@
 {
   lib,
   pkgs,
-  config,
   ...
 }: {
   boot = {
@@ -23,6 +22,4 @@
 
     plymouth.enable = true;
   };
-
-  environment.systemPackages = [config.boot.kernelPackages.cpupower];
 }
