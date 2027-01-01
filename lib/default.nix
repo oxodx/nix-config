@@ -1,4 +1,6 @@
 {lib}: {
+  wrapper = import ./wrapper.nix {inherit lib;};
+
   relativeToRoot = lib.path.append ../.;
   scanPaths = path:
     map (name: path + "/${name}") (

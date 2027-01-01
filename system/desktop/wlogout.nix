@@ -1,5 +1,9 @@
-{pkgs, ...}: let
-  style = pkgs.writeText "wlogout.css" ''
+{
+  pkgs,
+  mylib,
+  ...
+}: let
+  css = pkgs.writeText "wlogout.css" ''
     * {
       background: none;
     }
@@ -22,13 +26,10 @@
   '';
 in {
   environment.systemPackages = [
-    (pkgs.symlinkJoin {
-      name = "wlogout";
-      paths = [pkgs.wlogout];
-      nativeBuildInputs = [pkgs.makeWrapper];
-      postBuild = ''
-        wrapProgram "$out/bin/wlogout" --add-flags "--css ${style}"
-      '';
+    (mylib.wrapper.wrapPackage {
+      inherit pkgs;
+      package = pkgs.wlogout;
+      arguments = ["--css" css];
     })
   ];
 }
