@@ -184,10 +184,10 @@
       use_smartcase_find = true;
       toggle_relative_line_numbers = true;
     };
-    ui_font_size = lib.mkDefault 16.0;
-    buffer_font_size = lib.mkDefault 14.0;
-    agent_ui_font_size = lib.mkDefault 16.0;
-    agent_buffer_font_size = lib.mkDefault 15.0;
+    ui_font_size = 16.0;
+    buffer_font_size = 14.0;
+    agent_ui_font_size = 16.0;
+    agent_buffer_font_size = 15.0;
     auto_update = false;
     cli_default_open_behavior = "existing_window";
     agent.play_sound_when_agent_done = "when_hidden";
