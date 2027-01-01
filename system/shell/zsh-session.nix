@@ -9,6 +9,7 @@
     flags = ["--cmd" "cd"];
   };
   programs.zsh = {
+    promptInit = "";
     shellInit = ''export ZDOTDIR="$XDG_CONFIG_HOME/zsh"'';
     histFile = ''"$XDG_DATA_HOME/zsh_history"'';
     histSize = 10000;
