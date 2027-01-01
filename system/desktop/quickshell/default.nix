@@ -1,9 +1,11 @@
 {
+  config,
   lib,
   pkgs,
   ...
 }: {
   environment.systemPackages = [pkgs.quickshell];
+  xdg.configFile.quickshell.source = "${config.users.users.oxod.home}/dev/nix-config/system/desktop/quickshell";
 
   systemd.user.services.quickshell = {
     description = "quickshell";

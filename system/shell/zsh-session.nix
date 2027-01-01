@@ -1,19 +1,31 @@
 {
   lib,
   pkgs,
-  config,
   ...
 }: {
-  programs.zsh = {
+  environment.systemPackages = [pkgs.nix-zsh-completions];
+  programs.zoxide = {
     enable = true;
-    autosuggestion.enable = true;
-    autocd = true;
-    dotDir = "${config.xdg.configHome}/zsh";
-    history = {
-      expireDuplicatesFirst = true;
-      path = "${config.xdg.dataHome}/zsh_history";
-    };
-    initContent = ''
+    flags = ["--cmd" "cd"];
+  };
+  programs.zsh = {
+    shellInit = ''export ZDOTDIR="$XDG_CONFIG_HOME/zsh"'';
+    histFile = ''"$XDG_DATA_HOME/zsh_history"'';
+    histSize = 10000;
+    setOptions = [
+      "AUTO_CD"
+      "HIST_FCNTL_LOCK"
+      "HIST_EXPIRE_DUPS_FIRST"
+      "HIST_IGNORE_DUPS"
+      "HIST_IGNORE_SPACE"
+      "SHARE_HISTORY"
+      "NO_APPEND_HISTORY"
+      "NO_EXTENDED_HISTORY"
+      "NO_HIST_FIND_NO_DUPS"
+      "NO_HIST_IGNORE_ALL_DUPS"
+      "NO_HIST_SAVE_NO_DUPS"
+    ];
+    interactiveShellInit = lib.mkBefore ''
       autoload -U history-search-end
       zle -N history-beginning-search-backward-end history-search-end
       zle -N history-beginning-search-forward-end history-search-end
@@ -72,13 +84,30 @@
         print -n "\e]133;C\e\\"
       }
 
-      ${lib.optionalString (config.services.gpg-agent.enable && config.services.gpg-agent.enableSshSupport) ''
-        gnupg_path=$(ls $XDG_RUNTIME_DIR/gnupg)
-        export SSH_AUTH_SOCK="$XDG_RUNTIME_DIR/gnupg/$gnupg_path/S.gpg-agent.ssh"
-      ''}
-
+      alias -g eza='eza --icons --git'
+      if [[ "$TERM" != "dumb" && "$TERM" != "linux" ]]; then
+        eval "$(starship init zsh)"
+      fi
+      if [[ -r "$GHOSTTY_RESOURCES_DIR"/shell-integration/zsh/ghostty-integration ]]; then
+        source "$GHOSTTY_RESOURCES_DIR"/shell-integration/zsh/ghostty-integration
+      fi
+      if [[ -n "$KITTY_INSTALLATION_DIR" ]]; then
+        export KITTY_SHELL_INTEGRATION="no-rc"
+        autoload -Uz -- "$KITTY_INSTALLATION_DIR"/shell-integration/zsh/kitty-integration
+        kitty-integration
+        unfunction kitty-integration
+      fi
+      function y() {
+        local tmp cwd
+        tmp=$(mktemp -t 'yazi-cwd.XXXXXX') || return
+        command yazi "$@" --cwd-file="$tmp"
+        if cwd=$(<"$tmp") && [[ -n "$cwd" && "$cwd" != "$PWD" ]]; then
+          builtin cd -- "$cwd"
+        fi
+        rm -f -- "$tmp"
+      }
       export zlong_ignore_cmds="$EDITOR fg journalctl less man ssh y yazi"
-      source $XDG_CONFIG_HOME/zsh/zlong_alert.zsh
+      source "$XDG_CONFIG_HOME/zsh/zlong_alert.zsh"
     '';
 
     shellAliases = {
@@ -90,9 +119,6 @@
       md = "mkdir -p";
       us = "systemctl --user";
       rs = "sudo systemctl";
-    };
-    shellGlobalAliases = {
-      eza = "eza --icons --git";
     };
   };
 

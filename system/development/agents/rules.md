@@ -157,7 +157,7 @@ For an impactful change, follow these steps in order, scaled to its risk:
 
 - Use `git-delivery` when preparing commits, performing authorized repository-hosting operations, or
   finishing a task after its reviewed changes merge. If it is absent from the skill catalog, read
-  `~/dev/nix-config/home/programs/agents/skills/git-delivery/SKILL.md`; report if unavailable.
+  `~/dev/nix-config/system/development/agents/skills/git-delivery/SKILL.md`; report if unavailable.
 - Its length caps apply even when the skill is not loaded: a commit body stays empty unless the
   change has an effect the diff cannot show, and a PR description stays within 80 words.
 - Commit only when asked, including commits needed for a user-requested PR, and keep planning notes,

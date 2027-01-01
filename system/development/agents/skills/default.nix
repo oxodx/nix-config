@@ -6,7 +6,7 @@
 }: let
   inherit (inputs) mattpocock-skills i-have-adhd humanizer ponytail;
   local = ./.;
-  checkout = "${config.home.homeDirectory}/dev/nix-config/home/programs/agents/skills";
+  checkout = "${config.users.users.oxod.home}/dev/nix-config/system/development/agents/skills";
   localNames = lib.attrNames (
     lib.filterAttrs (name: type: type == "directory") (builtins.readDir local)
   );
@@ -29,8 +29,8 @@
   };
 
   humanizerFiles = {
-    ".agents/skills/humanizer/SKILL.md".source = "${humanizer}/SKILL.md";
-    ".agents/skills/humanizer/agents".source = "${humanizer}/agents";
+    ".agents/skills/humanizer/SKILL.md" = "${humanizer}/SKILL.md";
+    ".agents/skills/humanizer/agents" = "${humanizer}/agents";
   };
 in {
   assertions = [
@@ -40,19 +40,9 @@ in {
     }
   ];
 
-  home.file =
-    lib.listToAttrs (
-      map (
-        name:
-          lib.nameValuePair ".agents/skills/${name}" {
-            source = config.lib.file.mkOutOfStoreSymlink "${checkout}/${name}";
-          }
-      )
-      localNames
-    )
-    // lib.mapAttrs' (
-      name: path: lib.nameValuePair ".agents/skills/${name}" {source = path;}
-    )
-    upstream
-    // humanizerFiles;
+  home.file = lib.mapAttrs (_: source: {inherit source;}) (
+    lib.listToAttrs (map (name: lib.nameValuePair ".agents/skills/${name}" "${checkout}/${name}") localNames)
+    // lib.mapAttrs' (name: lib.nameValuePair ".agents/skills/${name}") upstream
+    // humanizerFiles
+  );
 }
