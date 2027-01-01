@@ -35,7 +35,6 @@ in {
   services.hypridle.enable = true;
 
   systemd.user.services.hypridle = {
-    # Use the session PATH for the configured Hyprlock wrapper and idle-brightness.
     path = lib.mkForce [];
     serviceConfig = {
       ExecStart = [
